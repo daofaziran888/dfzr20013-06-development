@@ -38,10 +38,16 @@ class Store:
             token = self.active.set((db, module, records))
             try:
                 yield
-                db.execute(
+                # 旧库可能缺少后加模块的行，UPDATE 命中 0 行时回退为插入。
+                cursor = db.execute(
                     "UPDATE modules SET records=? WHERE name=?",
                     (json.dumps(records, ensure_ascii=False), module),
                 )
+                if cursor.rowcount == 0:
+                    db.execute(
+                        "INSERT INTO modules VALUES (?,?)",
+                        (module, json.dumps(records, ensure_ascii=False)),
+                    )
             finally:
                 self.active.reset(token)
 

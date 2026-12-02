@@ -4,6 +4,8 @@ from __future__ import annotations
 from typing import Any
 
 SEED_ROWS: dict[str, list[dict[str, Any]]] = {
+    # 分餐放行核验的状态单由服务在首次访问时初始化，这里先占位建库行。
+    "meal_release": [],
     "proposal": [{'id': 1,
   'status': '草稿',
   'pending': True,

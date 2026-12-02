@@ -1,6 +1,6 @@
-"""业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
+"""业务路由汇总：通用资源路由 + 分餐放行核验专用路由。"""
 from __future__ import annotations
 
-from app.routers import resource
+from app.routers import meal_release, resource
 
-ROUTERS = [resource]
+ROUTERS = [meal_release, resource]
